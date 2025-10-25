@@ -8,7 +8,14 @@ namespace Aplicacion.Mapping
     {
         public PlanProfile()
         {
-            CreateMap<MembresiaPlan, PlanResponseDTO>();
+            CreateMap<MembresiaPlan, PlanResponseDTO>()
+                .ForMember(dest => dest.DuracionMeses, opt => opt.MapFrom(src => src.Duracion));
+
+            CreateMap<PlanCreateDTO, MembresiaPlan>()
+                .ForMember(dest => dest.Duracion, opt => opt.MapFrom(src => src.DuracionMeses));
+
+            CreateMap<PlanUpdateDTO, MembresiaPlan>()
+                .ForMember(dest => dest.Duracion, opt => opt.MapFrom(src => src.DuracionMeses));
         }
     }
 }

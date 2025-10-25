@@ -4,6 +4,7 @@ using Aplicacion.UseCases.Dashboard;
 using Aplicacion.UseCases.Membresias;
 using Aplicacion.UseCases.Notificaciones; // para ubicar ensamblado de UseCases
 using Aplicacion.UseCases.Pagos;
+using Aplicacion.UseCases.Planes;
 using Aplicacion.UseCases.Socios;
 using Aplicacion.UseCases.Usuarios;
 using AutoMapper;
@@ -81,6 +82,11 @@ builder.Services.AddScoped<ConfirmarPagoUseCase>();
 builder.Services.AddScoped<ListarNotificacionesUseCase>();
 builder.Services.AddScoped<MarcarLeidaUseCase>();
 builder.Services.AddScoped<ObtenerEstadisticasAdminUseCase>();
+builder.Services.AddScoped<CrearPlanUseCase>();
+builder.Services.AddScoped<ActualizarPlanUseCase>();
+builder.Services.AddScoped<EliminarPlanUseCase>();
+builder.Services.AddScoped<ListarPlanesUseCase>();
+builder.Services.AddScoped<ObtenerPlanPorIdUseCase>();
 
 // ================================================================
 // 🔹 5. CORS PARA FRONTEND REACT
