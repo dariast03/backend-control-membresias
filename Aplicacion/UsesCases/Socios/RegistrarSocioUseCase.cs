@@ -19,7 +19,7 @@ namespace Aplicacion.UseCases.Socios
         public async Task<SocioResponseDTO> Ejecutar(SocioCreateDTO dto)
         {
             // 1️⃣ Validar existencia del usuario
-            var user = await _unitOfWork.Usuarios.GetByIdAsync(dto.UserId);
+            var user = await _unitOfWork.Usuarios.GetByIdWithRolesAsync(dto.UserId);
             if (user == null)
                 throw new Exception("El usuario no existe.");
 
