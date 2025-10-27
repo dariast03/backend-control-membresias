@@ -48,6 +48,7 @@ namespace Infraestructura.Repository
         {
             return await _context.Socios
                 .Include(s => s.Usuario)
+                .ThenInclude(u => u.Membresias)
                 .ToListAsync();
         }
     }
