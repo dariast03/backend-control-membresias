@@ -35,8 +35,20 @@ namespace Api.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] UserLoginDTO dto)
         {
-            var token = await _loginUsuario.Ejecutar(dto);
-            return Ok(new { Token = token });
+            try
+            {
+                var (userResponse, token) = await _loginUsuario.Ejecutar(dto);
+                return Ok(new { User = userResponse, Token = token });
+            }
+            catch (Exception err)
+            {
+                var msg = err.Message;
+                if (msg == "Credenciales incorrectas.")
+                    return Unauthorized(new { mensaje = msg });
+
+
+                throw;
+            }
         }
 
         [HttpPut("actualizar/{id}")]

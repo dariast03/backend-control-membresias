@@ -28,8 +28,16 @@ namespace Api.Controllers
         [HttpPost("solicitar")]
         public async Task<IActionResult> Solicitar([FromBody] MembresiaCreateDTO dto)
         {
-            var result = await _solicitar.Ejecutar(dto);
-            return Ok(result);
+            try
+            {
+                var result = await _solicitar.Ejecutar(dto);
+                return Ok(result);
+            }
+            catch (System.Exception ex)
+            {
+                return BadRequest(new { mensaje = ex.Message });
+            }
+
         }
 
         [HttpPut("renovar/{id}")]

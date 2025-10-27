@@ -22,6 +22,14 @@ namespace Aplicacion.UseCases.Membresias
             var plan = await _unitOfWork.MembresiaPlan.GetByIdAsync(dto.PlanId)
                        ?? throw new Exception("Plan de membresía no encontrado.");
 
+            // verificar que el usuario exista en socios
+            var socio = await _unitOfWork.Socios.GetByUserIdAsync(dto.UsuarioId);
+
+            if (socio == null)
+            {
+                throw new Exception("El usuario no es un socio registrado.");
+            }
+
             // 🔹 Duración: si tu plan está en meses (usamos AddMonths)
             var fechaInicio = DateTime.UtcNow;
             var fechaFin = fechaInicio.AddMonths(plan.Duracion);
@@ -47,7 +55,7 @@ namespace Aplicacion.UseCases.Membresias
             {
                 membresia.Pagos = new List<Dominio.Entities.Pagos>
                 {
-                    new Dominio.Entities.Pagos  
+                    new Dominio.Entities.Pagos
                     {
                         Id = Guid.NewGuid(),
                         UsuarioId = dto.UsuarioId,

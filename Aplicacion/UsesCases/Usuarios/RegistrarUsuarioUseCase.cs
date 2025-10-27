@@ -30,7 +30,7 @@ namespace Aplicacion.UseCases.Usuarios
             await _unitOfWork.Usuarios.AddAsync(user);
             await _unitOfWork.SaveChangesAsync();
 
-            var role = await _unitOfWork.Roles.GetByNombreAsync("Usuario");
+            var role = await _unitOfWork.Roles.GetByNombreAsync(dto.Rol);
             if (role != null)
             {
                 user.Roles = new List<UserRole>

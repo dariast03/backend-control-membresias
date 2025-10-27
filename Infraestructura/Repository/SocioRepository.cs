@@ -1,12 +1,12 @@
-﻿using Dominio.Entities;
-using Dominio.Interfaces;
-using Infraestructura.Data;
-using Microsoft.EntityFrameworkCore;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Dominio.Entities;
+using Dominio.Interfaces;
+using Infraestructura.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infraestructura.Repository
 {
@@ -26,6 +26,20 @@ namespace Infraestructura.Repository
                 .Where(s => s.EstadoSocio == estado)
                 .Include(s => s.Usuario)
                 .ToListAsync();
+
+        public Task<IEnumerable<Socio>> GetByPlanIdAsync(Guid planId)
+        {
+            throw new NotImplementedException();
+        }
+
+        public async Task<Socio?> GetByUserIdAsync(Guid userId)
+        {
+            var socio = await _context.Socios
+                .Where(s => s.UsuarioId == userId)
+                .FirstOrDefaultAsync();
+
+            return socio;
+        }
     }
 
 }

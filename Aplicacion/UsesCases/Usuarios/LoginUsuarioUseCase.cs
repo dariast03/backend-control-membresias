@@ -17,14 +17,17 @@ namespace Aplicacion.UseCases.Usuarios
             _mapper = mapper;
         }
 
-        public async Task<string> Ejecutar(UserLoginDTO dto)
+        public async Task<(UserResponseDTO, string)> Ejecutar(UserLoginDTO dto)
         {
             var user = await _unitOfWork.Usuarios.GetByEmailAsync(dto.Email);
 
             if (user == null || !_authService.VerifyPassword(dto.Password, user.PasswordHash))
                 throw new Exception("Credenciales incorrectas.");
 
-            return _authService.GenerateJwtToken(user);
+            var userResponse = _mapper.Map<UserResponseDTO>(user);
+
+            var token = _authService.GenerateJwtToken(user);
+            return (userResponse, token);
         }
     }
 }
