@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Infraestructura.Migrations
 {
     /// <inheritdoc />
-    public partial class Colegio : Migration
+    public partial class nose : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -59,38 +59,6 @@ namespace Infraestructura.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Membresias",
-                columns: table => new
-                {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    UsuarioId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    PlanId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    FechaInicio = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    FechaFin = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    FechaSolicitud = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Estado = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Pagado = table.Column<bool>(type: "bit", nullable: false),
-                    NumeroRenovaciones = table.Column<int>(type: "int", nullable: false),
-                    UltimaRenovacion = table.Column<DateTime>(type: "datetime2", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Membresias", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Membresias_Planes_PlanId",
-                        column: x => x.PlanId,
-                        principalTable: "Planes",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Membresias_Usuarios_UsuarioId",
-                        column: x => x.UsuarioId,
-                        principalTable: "Usuarios",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Notificaciones",
                 columns: table => new
                 {
@@ -121,12 +89,8 @@ namespace Infraestructura.Migrations
                     UsuarioId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     CedulaIdentidad = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Profesion = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Direccion = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    AfiliadoOtroColegio = table.Column<bool>(type: "bit", nullable: true),
-                    NombreOtroColegio = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    NumeroMatricula = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    EstadoSocio = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    FechaAfiliacion = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    Direccion = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    EstadoSocio = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -158,6 +122,44 @@ namespace Infraestructura.Migrations
                     table.ForeignKey(
                         name: "FK_UsuariosRoles_Usuarios_UserId",
                         column: x => x.UserId,
+                        principalTable: "Usuarios",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Membresias",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    UsuarioId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    PlanId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    FechaInicio = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    FechaFin = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    FechaSolicitud = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Estado = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Pagado = table.Column<bool>(type: "bit", nullable: false),
+                    NumeroRenovaciones = table.Column<int>(type: "int", nullable: false),
+                    UltimaRenovacion = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    SocioId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Membresias", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Membresias_Planes_PlanId",
+                        column: x => x.PlanId,
+                        principalTable: "Planes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Membresias_Socios_SocioId",
+                        column: x => x.SocioId,
+                        principalTable: "Socios",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_Membresias_Usuarios_UsuarioId",
+                        column: x => x.UsuarioId,
                         principalTable: "Usuarios",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -197,6 +199,11 @@ namespace Infraestructura.Migrations
                 name: "IX_Membresias_PlanId",
                 table: "Membresias",
                 column: "PlanId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Membresias_SocioId",
+                table: "Membresias",
+                column: "SocioId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Membresias_UsuarioId",
@@ -240,9 +247,6 @@ namespace Infraestructura.Migrations
                 name: "Pagos");
 
             migrationBuilder.DropTable(
-                name: "Socios");
-
-            migrationBuilder.DropTable(
                 name: "UsuariosRoles");
 
             migrationBuilder.DropTable(
@@ -253,6 +257,9 @@ namespace Infraestructura.Migrations
 
             migrationBuilder.DropTable(
                 name: "Planes");
+
+            migrationBuilder.DropTable(
+                name: "Socios");
 
             migrationBuilder.DropTable(
                 name: "Usuarios");

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infraestructura.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20251025200313_Colegio")]
-    partial class Colegio
+    [Migration("20251027030938_nose")]
+    partial class nose
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -53,6 +53,9 @@ namespace Infraestructura.Migrations
                     b.Property<Guid>("PlanId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("SocioId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime?>("UltimaRenovacion")
                         .HasColumnType("datetime2");
 
@@ -62,6 +65,8 @@ namespace Infraestructura.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("PlanId");
+
+                    b.HasIndex("SocioId");
 
                     b.HasIndex("UsuarioId");
 
@@ -181,50 +186,6 @@ namespace Infraestructura.Migrations
                     b.ToTable("Roles");
                 });
 
-            modelBuilder.Entity("Dominio.Entities.Socio", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<bool?>("AfiliadoOtroColegio")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("CedulaIdentidad")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Direccion")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("EstadoSocio")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("FechaAfiliacion")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("NombreOtroColegio")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("NumeroMatricula")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Profesion")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<Guid>("UsuarioId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UsuarioId")
-                        .IsUnique();
-
-                    b.ToTable("Socios");
-                });
-
             modelBuilder.Entity("Dominio.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -282,6 +243,39 @@ namespace Infraestructura.Migrations
                     b.ToTable("UsuariosRoles");
                 });
 
+            modelBuilder.Entity("Socio", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CedulaIdentidad")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Direccion")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EstadoSocio")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Profesion")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId")
+                        .IsUnique();
+
+                    b.ToTable("Socios");
+                });
+
             modelBuilder.Entity("Dominio.Entities.Membresia", b =>
                 {
                     b.HasOne("Dominio.Entities.MembresiaPlan", "Plan")
@@ -289,6 +283,10 @@ namespace Infraestructura.Migrations
                         .HasForeignKey("PlanId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Socio", null)
+                        .WithMany("Membresias")
+                        .HasForeignKey("SocioId");
 
                     b.HasOne("Dominio.Entities.User", "Usuario")
                         .WithMany("Membresias")
@@ -331,17 +329,6 @@ namespace Infraestructura.Migrations
                     b.Navigation("Usuario");
                 });
 
-            modelBuilder.Entity("Dominio.Entities.Socio", b =>
-                {
-                    b.HasOne("Dominio.Entities.User", "Usuario")
-                        .WithOne("Socio")
-                        .HasForeignKey("Dominio.Entities.Socio", "UsuarioId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Usuario");
-                });
-
             modelBuilder.Entity("Dominio.Entities.UserRole", b =>
                 {
                     b.HasOne("Dominio.Entities.Rol", "Role")
@@ -359,6 +346,17 @@ namespace Infraestructura.Migrations
                     b.Navigation("Role");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Socio", b =>
+                {
+                    b.HasOne("Dominio.Entities.User", "Usuario")
+                        .WithOne("Socio")
+                        .HasForeignKey("Socio", "UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("Dominio.Entities.Membresia", b =>
@@ -387,6 +385,11 @@ namespace Infraestructura.Migrations
                     b.Navigation("Roles");
 
                     b.Navigation("Socio");
+                });
+
+            modelBuilder.Entity("Socio", b =>
+                {
+                    b.Navigation("Membresias");
                 });
 #pragma warning restore 612, 618
         }

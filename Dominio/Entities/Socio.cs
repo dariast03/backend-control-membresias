@@ -10,6 +10,7 @@ public class Socio
     public string Profesion { get; set; } = string.Empty;
     public string Direccion { get; set; } = string.Empty;
     public string EstadoSocio { get; set; } = "Activo";
+    public DateTime FechaAfiliacion { get; set; } = DateTime.Now;
 
     public ICollection<Membresia> Membresias { get; set; } = new List<Membresia>();
 }

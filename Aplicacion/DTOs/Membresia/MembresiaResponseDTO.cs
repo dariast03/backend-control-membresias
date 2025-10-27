@@ -10,6 +10,9 @@ namespace Aplicacion.DTOs.Membresia
     {
         public Guid Id { get; set; }
         public string PlanNombre { get; set; } = string.Empty;
+        public Guid UsuarioId { get; set; }
+
+        public string UsuarioNombre { get; set; } = string.Empty;
         public DateTime FechaInicio { get; set; }
         public DateTime FechaFin { get; set; }
         public string Estado { get; set; } = string.Empty;

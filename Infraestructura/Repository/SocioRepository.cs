@@ -19,12 +19,14 @@ namespace Infraestructura.Repository
                                     .FirstOrDefaultAsync(s => s.UsuarioId == usuarioId);
 
         public async Task<IEnumerable<Socio>> GetActivosAsync()
-            => await _context.Socios.Where(s => s.EstadoSocio == "Activo").ToListAsync();
+            => await _context.Socios
+            .Include(s => s.Usuario)
+            .Where(s => s.EstadoSocio == "Activo").ToListAsync();
 
         public async Task<IEnumerable<Socio>> GetByEstadoAsync(string estado)
             => await _context.Socios
-                .Where(s => s.EstadoSocio == estado)
                 .Include(s => s.Usuario)
+                .Where(s => s.EstadoSocio == estado)
                 .ToListAsync();
 
         public Task<IEnumerable<Socio>> GetByPlanIdAsync(Guid planId)
@@ -35,10 +37,18 @@ namespace Infraestructura.Repository
         public async Task<Socio?> GetByUserIdAsync(Guid userId)
         {
             var socio = await _context.Socios
+                .Include(s => s.Usuario)
                 .Where(s => s.UsuarioId == userId)
                 .FirstOrDefaultAsync();
 
             return socio;
+        }
+
+        public async Task<IEnumerable<Socio>> GetAllAsync()
+        {
+            return await _context.Socios
+                .Include(s => s.Usuario)
+                .ToListAsync();
         }
     }
 

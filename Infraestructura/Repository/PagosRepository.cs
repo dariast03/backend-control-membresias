@@ -1,12 +1,12 @@
-﻿using Infraestructura.Data;
-using Microsoft.EntityFrameworkCore;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Dominio.Entities;
 using Dominio.Interfaces;
+using Infraestructura.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infraestructura.Repository
 {
@@ -57,5 +57,11 @@ namespace Infraestructura.Repository
                                    .Skip((page - 1) * pageSize)
                                    .Take(pageSize)
                                    .ToListAsync();
+
+        public async Task<IEnumerable<Pagos>> GetAllAsync()
+        {
+            return await _context.Pagos.Include(p => p.Usuario)
+                                       .ToListAsync();
+        }
     }
 }
