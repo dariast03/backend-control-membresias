@@ -55,7 +55,7 @@ namespace Api.Controllers
         [HttpPut("actualizar")]
         public async Task<IActionResult> Actualizar([FromBody] SocioUpdateDTO dto)
         {
-            var socio = new Dominio.Entities.Socio
+            var socio = new Socio
             {
                 Id = dto.Id,
                 CedulaIdentidad = dto.CedulaIdentidad,

@@ -3,8 +3,8 @@
 public class Socio
 {
     public Guid Id { get; set; }
-    public Guid UserId { get; set; }
-    public User User { get; set; } = null!;
+    public Guid UsuarioId { get; set; }
+    public User Usuario { get; set; } = null!;
 
     public string CedulaIdentidad { get; set; } = string.Empty;
     public string Profesion { get; set; } = string.Empty;

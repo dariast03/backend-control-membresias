@@ -10,7 +10,8 @@ namespace Aplicacion.Mapping
         {
             // Socio → SocioResponseDTO
             CreateMap<Socio, SocioResponseDTO>()
-                .ForMember(dest => dest.Nombres, opt => opt.MapFrom(src => src.Nombres))
+                .ForMember(dest => dest.Nombres, opt => opt.MapFrom(src => src.Usuario.Nombres))
+                .ForMember(dest => dest.Apellidos, opt => opt.MapFrom(src => src.Usuario.Apellidos))
                 .ForMember(dest => dest.Email, opt => opt.MapFrom(src => src.Usuario != null ? src.Usuario.Email : null));
 
             // SocioCreateDTO → Socio

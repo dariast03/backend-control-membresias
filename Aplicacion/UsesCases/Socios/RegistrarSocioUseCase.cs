@@ -31,10 +31,9 @@ namespace Aplicacion.UseCases.Socios
             // 3️⃣ Crear socio
             var socio = new Socio
             {
-                UserId = dto.UserId,
+                UsuarioId = dto.UserId,
                 Profesion = dto.Profesion,
                 Direccion = dto.Direccion,
-                Telefono = dto.Telefono,
                 EstadoSocio = "Activo"
             };
 
@@ -50,7 +49,7 @@ namespace Aplicacion.UseCases.Socios
 
             var membresia = new Membresia
             {
-                Socio = socio,
+                Usuario = socio.Usuario,
                 Plan = plan,
                 FechaInicio = fechaInicio,
                 FechaFin = fechaFin,
