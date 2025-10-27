@@ -87,6 +87,7 @@ builder.Services.AddScoped<ActualizarPlanUseCase>();
 builder.Services.AddScoped<EliminarPlanUseCase>();
 builder.Services.AddScoped<ListarPlanesUseCase>();
 builder.Services.AddScoped<ObtenerPlanPorIdUseCase>();
+builder.Services.AddScoped<ListarUsuariosUseCase>();
 
 // ================================================================
 // 🔹 5. CORS PARA FRONTEND REACT

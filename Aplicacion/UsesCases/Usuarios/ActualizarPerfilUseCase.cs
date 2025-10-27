@@ -14,12 +14,15 @@ namespace Aplicacion.UseCases.Usuarios
             _fileStorageService = fileStorageService;
         }
 
-        public async Task Ejecutar(Guid userId, string nombreCompleto, IFormFile? imagen)
+        public async Task Ejecutar(Guid userId, string nombres, string apellidos, string email, string telefono, IFormFile? imagen)
         {
             var user = await _unitOfWork.Usuarios.GetByIdAsync(userId)
                        ?? throw new Exception("Usuario no encontrado.");
 
-            user.Nombres = nombreCompleto;
+            user.Nombres = nombres;
+            user.Apellidos = apellidos;
+            user.Email = email;
+            user.Telefono = telefono;
 
             if (imagen != null)
                 user.ImagenPerfil = await _fileStorageService.UploadProfileImageAsync(imagen, user.Id);

@@ -1,17 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Aplicacion.DTOs.Socio
+﻿public class SocioCreateDTO
 {
-    public class SocioCreateDTO
-    {
-        public Guid UsuarioId { get; set; }
-        public string CedulaIdentidad { get; set; } = string.Empty;
-        public string Profesion { get; set; } = string.Empty;
-        public bool AfiliadoOtroColegio { get; set; }
-    }
+    public Guid UserId { get; set; }               // usuario existente
+    public string Profesion { get; set; } = string.Empty;
+    public string Direccion { get; set; } = string.Empty;
+    public string Telefono { get; set; } = string.Empty;
+    public Guid MembresiaPlanId { get; set; }      // plan elegido (Mensual / Anual)
 }
-

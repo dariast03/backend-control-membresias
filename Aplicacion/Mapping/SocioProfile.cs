@@ -8,9 +8,12 @@ namespace Aplicacion.Mapping
     {
         public SocioProfile()
         {
+            // Socio → SocioResponseDTO
             CreateMap<Socio, SocioResponseDTO>()
-                .ForMember(dest => dest.NombreCompleto, opt => opt.MapFrom(src => src.Usuario.Nombres))
-                .ForMember(dest => dest.Email, opt => opt.MapFrom(src => src.Usuario.Email));
+                .ForMember(dest => dest.Nombres, opt => opt.MapFrom(src => src.Nombres))
+                .ForMember(dest => dest.Email, opt => opt.MapFrom(src => src.Usuario != null ? src.Usuario.Email : null));
+
+            // SocioCreateDTO → Socio
             CreateMap<SocioCreateDTO, Socio>();
         }
     }

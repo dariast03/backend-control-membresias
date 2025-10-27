@@ -11,15 +11,18 @@ namespace Api.Controllers
         private readonly RegistrarUsuarioUseCase _registrarUsuario;
         private readonly LoginUsuarioUseCase _loginUsuario;
         private readonly ActualizarPerfilUseCase _actualizarPerfil;
+        private readonly ListarUsuariosUseCase _listarUsuarios;
 
         public UsuarioController(
             RegistrarUsuarioUseCase registrarUsuario,
             LoginUsuarioUseCase loginUsuario,
-            ActualizarPerfilUseCase actualizarPerfil)
+            ActualizarPerfilUseCase actualizarPerfil,
+            ListarUsuariosUseCase listarUsuarios)
         {
             _registrarUsuario = registrarUsuario;
             _loginUsuario = loginUsuario;
             _actualizarPerfil = actualizarPerfil;
+            _listarUsuarios = listarUsuarios;
         }
 
         [HttpPost("registrar")]
@@ -37,10 +40,24 @@ namespace Api.Controllers
         }
 
         [HttpPut("actualizar/{id}")]
-        public async Task<IActionResult> Actualizar(Guid id, [FromForm] string nombreCompleto, IFormFile? imagen)
+        public async Task<IActionResult> Actualizar(Guid id, [FromForm] string nombres, string apellidos, string email, string telefono, IFormFile? imagen)
         {
-            await _actualizarPerfil.Ejecutar(id, nombreCompleto, imagen);
+            await _actualizarPerfil.Ejecutar(id, nombres, apellidos, email, telefono, imagen);
             return Ok(new { mensaje = "Perfil actualizado correctamente" });
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            var usuarios = await _listarUsuarios.Ejecutar();
+            return Ok(usuarios);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(Guid id)
+        {
+            var usuario = await _listarUsuarios.EjecutarPorId(id);
+            return Ok(usuario);
         }
     }
 }
